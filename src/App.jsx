@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { FoodList } from './components/FoodList';
 import mockitems from './mock.json';
-import { Modal } from './components/Modal';
-import { FoodForm } from './components/FoodForm';
+import { FoodList } from '@/components/FoodList';
+import { FoodForm } from '@/components/FoodForm';
+import { Modal } from '@/components/Modal';
+import Layout from '@/components/Layout';
+import Input from '@/components/Input';
+import styles from './App.module.css';
+import Button from '@/components/Button';
 
 function App() {
   const [items, setItems] = useState(mockitems); // item리스트에 변화가 있는 삭제, 추가 일때 만든다
@@ -54,27 +58,48 @@ function App() {
     );
 
   return (
-    <div>
-      <div>
-        <input value={keyword} onChange={handleKeywordChange} />
-        <button onClick={handleLatestClick}>최신순</button>
-
-        <button onClick={handleCalorieClick}>칼로리순</button>
-        <button onClick={() => setIsCreateFoodOpen(true)}>추가하기</button>
-        <Modal
-          isOpen={isCreateFoodOpen}
-          onClose={() => setIsCreateFoodOpen(false)}
-        >
-          <h2>음식 생성</h2>
-          <FoodForm onSubmit={handleCreate} />
-        </Modal>
+    <Layout>
+      <div className={styles.header}>
+        <Input
+          variant="search"
+          value={keyword}
+          onChange={handleKeywordChange}
+          placeholder="검색어를 입력해주세요"
+        />
+        <div className={styles.buttonContainer}>
+          <button
+            className={`${styles.filter} ${
+              order === 'createdAt' ? styles.active : ''
+            }`}
+            onClick={handleLatestClick}
+          >
+            최신순
+          </button>
+       
+          <button 
+            className={`${styles.filter} ${
+              order === 'calorie' ? styles.active : ''
+            }`}
+            onClick={handleCalorieClick}
+          >
+            칼로리순
+          </button>
+          <Button onClick={() => setIsCreateFoodOpen(true)}>추가하기</Button>
+          <Modal
+            title="칼로리 기록하기"
+            isOpen={isCreateFoodOpen}
+            onClose={() => setIsCreateFoodOpen(false)}
+          >
+            <FoodForm onSubmit={handleCreate} />
+          </Modal>
+        </div>
       </div>
       <FoodList
         items={resultItems}
         onUpdate={handleUpdate}
         onDelete={handleDelete}
       />
-    </div>
+    </Layout>
   );
 }
 

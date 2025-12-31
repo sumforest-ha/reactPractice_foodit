@@ -1,9 +1,9 @@
 import { FoodListItem } from "../FoodListItem";
-
+import styles from './FoodList.module.css';
 
 export function FoodList({ items, onUpdate, onDelete }) {
   return (
-  <ul>
+  <ul className={styles.foodList}>
     {items.map((item)=> (
       <li key={item.id}>
         <FoodListItem item={item} onUpdate={onUpdate} onDelete={onDelete}/>
